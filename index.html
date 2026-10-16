@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#11121d" />
+    <meta
+      name="description"
+      content="TempoForge is a thoughtful productivity workspace for focused sessions, meaningful tasks, and personal progress."
+    />
+    <title>TempoForge — Focus with intention</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="auth-screen" id="auth-screen" aria-label="TempoForge sign in">
+      <div class="auth-ambient"><span></span><span></span><span></span></div>
+      <div class="auth-brand">
+        <span class="mark">✦</span>tempo<span class="purple">forge</span
+        ><small>PERSONAL PRODUCTIVITY OS</small>
+      </div>
+      <div class="auth-card">
+        <div class="auth-kicker"><i></i> YOUR SPACE, REIMAGINED</div>
+        <h1 id="auth-title">
+          Make focus<br /><span class="gradient">a habit.</span>
+        </h1>
+        <p class="auth-sub" id="auth-sub">
+          Sign in to return to your personal workspace.
+        </p>
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="login">Sign in</button
+          ><button class="auth-tab" data-auth-tab="register">
+            Create account
+          </button>
+        </div>
+        <form id="auth-form">
+          <div class="auth-field" id="name-field" hidden>
+            <label for="auth-name">YOUR NAME</label
+            ><input
+              id="auth-name"
+              autocomplete="name"
+              placeholder="e.g. Alex Morgan"
+              maxlength="60"
+            />
+          </div>
+          <div class="auth-field">
+            <label for="auth-email">EMAIL ADDRESS</label
+            ><input
+              id="auth-email"
+              type="email"
+              autocomplete="username"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="auth-field">
+            <label for="auth-password">PASSWORD</label
+            ><input
+              id="auth-password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="At least 8 characters"
+              minlength="8"
+              required
+            />
+          </div>
+          <p class="auth-error" id="auth-error" role="alert"></p>
+          <button class="primary auth-submit" id="auth-submit" type="submit">
+            Enter your workspace <span>↗</span>
+          </button>
+        </form>
+        <div class="auth-divider"><span>DEMO ACCESS</span></div>
+        <button class="demo-login" id="demo-admin">
+          Open admin demo <span>↗</span>
+        </button>
+        <p class="auth-legal">
+          Demo edition · Account details stay in this browser. This front-end
+          demo is not suitable for real or sensitive accounts.
+        </p>
+      </div>
+      <div class="auth-bottom">
+        <span>DESIGNED FOR INTENTIONAL WORK</span
+        ><span>01 / FOCUS · 02 / FLOW · 03 / REFLECT</span>
+      </div>
+    </div>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"
+        ><span class="mark">✦</span>Tempo<span class="purple">forge</span></a
+      >
+      <p class="eyebrow">WORKSPACE</p>
+      <nav>
+        <button class="nav active" data-view="overview">◫　 Overview</button
+        ><button class="nav" data-view="tasks">
+          ☷　 My tasks <b id="navcount">0</b></button
+        ><button class="nav" data-view="focus">◷　 Focus room</button
+        ><button class="nav" data-view="insights">⌁　 Insights</button
+        ><button class="nav" data-view="profile">◎　 My profile</button
+        ><button class="nav admin-nav" data-view="admin" hidden>
+          ⬡　 Admin console
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note">
+          <span class="purple">✦ YOUR REMINDER</span>
+          <h3>Small steps<br />add up.</h3>
+          <p>Show up for the work. Let momentum follow.</p>
+          <div class="progress"><i id="weekprogress"></i></div>
+          <small id="weeklabel">This week's progress · 0%</small>
+        </div>
+        <button
+          class="nav theme-toggle"
+          id="theme"
+          aria-label="Toggle light and dark appearance"
+        >
+          <span class="theme-symbol">◐</span><span>Appearance</span
+          ><span class="switch-track" aria-hidden="true"><i></i></span>
+        </button>
+        <div class="user">
+          <div class="avatar">TF</div>
+          <div><b>Your workspace</b><small>Personal edition</small></div>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" class="menu">☰</button>
+        <div class="crumb">
+          Workspace <span>/</span> <b id="crumb">Overview</b>
+        </div>
+        <div class="head-right">
+          <span class="date"><i></i><span id="today">Today</span></span
+          ><button id="quickadd" class="plus" aria-label="Add task">＋</button
+          ><button class="account-chip" id="account-chip" data-goview="profile">
+            <span class="avatar" id="header-avatar">TF</span
+            ><span
+              ><b id="header-name">Your workspace</b
+              ><small id="header-role">Personal Space</small></span
+            ><i>⌄</i>
+          </button>
+        </div>
+      </header>
+      <section class="view active" id="overview">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow purple">✦　YOUR DAILY SPACE</p>
+            <h1>Make room for<span class="gradient">deep work.</span></h1>
+            <p class="muted">
+              A little focus today can change your whole week.
+            </p>
+          </div>
+          <button class="primary" data-modal>＋ New task</button>
+        </div>
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">✦　YOUR FOCUS, YOUR PACE</p>
+            <h2>Progress over<br /><em>perfection.</em></h2>
+            <p>
+              Pick one meaningful thing. Give it your attention. Start there.
+            </p>
+            <button class="hero-btn" data-goview="focus">
+              Enter focus room　↗
+            </button>
+          </div>
+          <div class="hero-art">
+            <canvas id="three-scene" aria-hidden="true"></canvas>
+            <div class="orbit o1"></div>
+            <div class="orbit o2"></div>
+            <div class="core">TF<small>FOCUS</small></div>
+            <span class="float f1">● One thing at a time</span
+            ><span class="float f2">✦ Build your momentum</span>
+          </div>
+          <div class="hero-foot">
+            <span>● Your next session is waiting</span
+            ><span>01 / DAILY RESET</span>
+          </div>
+        </div>
+        <div class="section-title">
+          <div>
+            <h2>Your snapshot</h2>
+            <p>A clear view of where your energy goes.</p>
+          </div>
+          <span class="tag">TODAY</span>
+        </div>
+        <div class="stats">
+          <article class="stat">
+            <div class="stat-head">
+              Tasks completed <span class="icon lavender">✓</span>
+            </div>
+            <strong id="completed">0 <small>/ 0</small></strong>
+            <p id="completionnote">Every finish counts</p>
+            <div class="progress"><i id="completionbar"></i></div>
+          </article>
+          <article class="stat">
+            <div class="stat-head">
+              Focus time <span class="icon mint">◷</span>
+            </div>
+            <strong id="focusminutes">0 <small>min</small></strong>
+            <p>Time invested today</p>
+            <div class="progress mintbar"><i id="focusbar"></i></div>
+          </article>
+          <article class="stat">
+            <div class="stat-head">
+              Sessions finished <span class="icon peach">◎</span>
+            </div>
+            <strong id="sessions">0</strong>
+            <p>One session at a time</p>
+            <div class="progress peachbar"><i id="sessionbar"></i></div>
+          </article>
+          <article class="stat">
+            <div class="stat-head">
+              Open priorities <span class="icon gold">↗</span>
+            </div>
+            <strong id="priorities">0</strong>
+            <p>Worth your attention</p>
+            <div class="progress goldbar"><i id="prioritybar"></i></div>
+          </article>
+        </div>
+        <div class="columns">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>On your list</h2>
+                <p>Keep your next steps visible.</p>
+              </div>
+              <button class="text-link" data-goview="tasks">View all →</button>
+            </div>
+            <div id="overviewtasks" class="task-list"></div>
+            <button class="add-inline" data-modal>
+              ＋ Add a task to your list
+            </button>
+          </section>
+          <section class="panel focus-card">
+            <div class="panel-head">
+              <div>
+                <h2>Focus ritual</h2>
+                <p>Protect a little time for yourself.</p>
+              </div>
+              <span class="purple">✦</span>
+            </div>
+            <div class="ready-ring">
+              <div>
+                <small>READY WHEN</small><b>YOU ARE</b
+                ><small>25 MIN SESSION</small>
+              </div>
+            </div>
+            <div class="focus-foot">
+              <div>
+                <b id="minisessions">0 sessions</b
+                ><small>completed today</small>
+              </div>
+              <button class="round" id="ministart">↗</button>
+            </div>
+          </section>
+        </div>
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Your week in motion</h2>
+              <p>Completed tasks, one day at a time.</p>
+            </div>
+            <span class="legend">● Tasks completed</span>
+          </div>
+          <div class="chart" id="chart"></div>
+        </section>
+        <footer>
+          ✦ Made for intentional progress.
+          <span>TEMPOFORGE · YOUR SPACE TO GROW</span>
+        </footer>
+      </section>
+      <section class="view" id="tasks">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow purple">✦　MAKE IT HAPPEN</p>
+            <h1>Your task <span class="gradient">space.</span></h1>
+            <p class="muted">
+              Turn the things on your mind into steps you can take.
+            </p>
+          </div>
+          <button class="primary" data-modal>＋ New task</button>
+        </div>
+        <section class="panel">
+          <div class="toolbar">
+            <div class="filters">
+              <button class="filter selected" data-filter="all">
+                All tasks <b id="allcount">0</b></button
+              ><button class="filter" data-filter="active">
+                To do <b id="activecount">0</b></button
+              ><button class="filter" data-filter="completed">
+                Completed <b id="donecount">0</b></button
+              ><button class="filter" data-filter="priority">
+                High priority
+              </button>
+            </div>
+            <select id="sort">
+              <option value="created">Recently added</option>
+              <option value="due">Due date</option>
+              <option value="priority">Priority first</option>
+            </select>
+          </div>
+          <div id="alltasks" class="task-list"></div>
+        </section>
+      </section>
+      <section class="view" id="focus">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow purple">✦　YOUR FOCUS ROOM</p>
+            <h1>Find your <span class="gradient">flow.</span></h1>
+            <p class="muted">One timer. One intention. No need to rush.</p>
+          </div>
+        </div>
+        <section class="panel focus-room">
+          <div class="timer-side">
+            <span class="eyebrow purple" id="modetitle">●　FOCUS SESSION</span>
+            <div class="focus-intention">
+              <label for="focus-task">SESSION INTENTION</label
+              ><select id="focus-task">
+                <option value="">Choose a task (optional)</option>
+              </select>
+            </div>
+            <div id="timer" role="timer" aria-live="off">25:00</div>
+            <p id="timerstatus" aria-live="polite">
+              Your next meaningful step starts here.
+            </p>
+            <div class="progress timer-progress"><i id="timerbar"></i></div>
+            <div class="timer-actions">
+              <button class="primary" id="start">▶ Start focus</button
+              ><button class="secondary" id="reset">↺ Reset</button>
+            </div>
+            <div class="presets">
+              <button class="preset selected" data-min="25" data-mode="focus">
+                Focus <b>25 min</b></button
+              ><button class="preset" data-min="5" data-mode="break">
+                Short break <b>5 min</b></button
+              ><button class="preset" data-min="15" data-mode="break">
+                Long break <b>15 min</b>
+              </button>
+            </div>
+          </div>
+          <div class="ritual">
+            <div class="ritual-art">
+              <div>✦</div>
+              <span>MAKE SPACE<br />FOR WHAT MATTERS</span>
+            </div>
+            <p class="eyebrow purple">01 — THE RITUAL</p>
+            <h2>Start small.<br />Stay present.</h2>
+            <p class="muted">
+              Put distractions aside and give one task your full attention. When
+              the timer ends, take a breath. That's progress.
+            </p>
+          </div>
+        </section>
+      </section>
+      <section class="view" id="insights">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow purple">✦　THE BIGGER PICTURE</p>
+            <h1>Notice your <span class="gradient">momentum.</span></h1>
+            <p class="muted">Patterns are more useful than perfection.</p>
+          </div>
+        </div>
+        <div class="stats insight-stats">
+          <article class="stat">
+            <div class="stat-head">
+              All-time completed <span class="icon lavender">✓</span>
+            </div>
+            <strong id="allcompleted">0</strong>
+            <p>Every step matters</p>
+          </article>
+          <article class="stat">
+            <div class="stat-head">
+              Focus minutes <span class="icon mint">◷</span>
+            </div>
+            <strong id="allfocus">0</strong>
+            <p>Minutes invested</p>
+          </article>
+          <article class="stat">
+            <div class="stat-head">
+              Sessions completed <span class="icon peach">◎</span>
+            </div>
+            <strong id="allsessions">0</strong>
+            <p>Intentional intervals</p>
+          </article>
+          <article class="stat">
+            <div class="stat-head">
+              Completion rate <span class="icon gold">↗</span>
+            </div>
+            <strong id="rate">0%</strong>
+            <p>Of all tasks created</p>
+          </article>
+        </div>
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Seven-day activity</h2>
+              <p>Your completed tasks across the last seven days.</p>
+            </div>
+            <span class="legend">● Completed</span>
+          </div>
+          <div class="chart" id="insightchart"></div>
+        </section>
+        <section class="panel insight-message">
+          <span class="icon lavender">✦</span>
+          <div>
+            <h3>Build a rhythm that works for you.</h3>
+            <p class="muted">
+              Use these numbers as reflection, not judgment. Consistency is
+              built one honest session at a time.
+            </p>
+          </div>
+        </section>
+      </section>
+      <section class="view" id="profile">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow purple">✦　YOUR ACCOUNT</p>
+            <h1>Your personal <span class="gradient">space.</span></h1>
+            <p class="muted">
+              Manage your local profile and workspace preferences.
+            </p>
+          </div>
+        </div>
+        <section class="profile-layout">
+          <div class="panel profile-card">
+            <div class="profile-orb" id="profile-avatar">TF</div>
+            <span class="eyebrow purple">TEMPOFORGE MEMBER</span>
+            <h2 id="profile-name">Your name</h2>
+            <p class="muted" id="profile-email">you@example.com</p>
+            <span class="role-pill" id="profile-role">MEMBER</span>
+            <div class="profile-actions">
+              <button class="secondary" id="profile-theme">
+                Toggle appearance</button
+              ><button class="danger-button" id="logout">Sign out ↗</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Workspace preferences</h2>
+                <p>Small choices that make the workspace yours.</p>
+              </div>
+            </div>
+            <div class="preference-row">
+              <div>
+                <b>Interface appearance</b>
+                <p class="muted">Switch between light and dark themes.</p>
+              </div>
+              <button
+                class="switch-control"
+                id="profile-theme-switch"
+                role="switch"
+                aria-checked="false"
+              >
+                <span></span>
+              </button>
+            </div>
+            <div class="preference-row">
+              <div>
+                <b>Keyboard shortcut</b>
+                <p class="muted">Press ⌘/Ctrl + K to create a task.</p>
+              </div>
+              <span class="shortcut">⌘ K</span>
+            </div>
+            <div class="preference-row">
+              <div>
+                <b>Data storage</b>
+                <p class="muted">Your tasks are stored in this browser only.</p>
+              </div>
+              <span class="status-pill">LOCAL</span>
+            </div>
+            <div class="privacy-note">
+              ✦
+              <span
+                ><b>Privacy note</b><br />This demo has no server or cloud sync.
+                Clearing browser storage may remove your local workspace
+                data.</span
+              >
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="view" id="admin">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow purple">⬡　ADMINISTRATION</p>
+            <h1>Workspace <span class="gradient">control.</span></h1>
+            <p class="muted">
+              A local demo console for product-level overview.
+            </p>
+          </div>
+          <span class="admin-badge">ADMIN MODE</span>
+        </div>
+        <div class="admin-warning">
+          ⚠
+          <span
+            ><b>Prototype admin console</b> — this role check runs in browser
+            JavaScript. It is for demonstrating UI and role-based navigation
+            only, not real security.</span
+          >
+        </div>
+        <div class="stats admin-stats">
+          <article class="stat">
+            <div class="stat-head">
+              Local registered profiles <span class="icon lavender">◎</span>
+            </div>
+            <strong id="admin-users">0</strong>
+            <p>Accounts saved in this browser</p>
+          </article>
+          <article class="stat">
+            <div class="stat-head">
+              Tasks in workspace <span class="icon mint">☷</span>
+            </div>
+            <strong id="admin-tasks">0</strong>
+            <p>Local task records</p>
+          </article>
+          <article class="stat">
+            <div class="stat-head">
+              Focus sessions <span class="icon peach">◷</span>
+            </div>
+            <strong id="admin-sessions">0</strong>
+            <p>Recorded in this browser</p>
+          </article>
+          <article class="stat">
+            <div class="stat-head">
+              Open priorities <span class="icon gold">↗</span>
+            </div>
+            <strong id="admin-priorities">0</strong>
+            <p>High-priority tasks not completed</p>
+          </article>
+        </div>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Local account directory</h2>
+              <p>Demo account metadata only. Passwords are never displayed.</p>
+            </div>
+            <span class="tag">BROWSER DATA</span>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>PROFILE</th>
+                  <th>EMAIL</th>
+                  <th>ROLE</th>
+                  <th>CREATED</th>
+                </tr>
+              </thead>
+              <tbody id="admin-directory"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel admin-health">
+          <span class="icon lavender">✦</span>
+          <div>
+            <h3>Production-readiness note</h3>
+            <p class="muted">
+              A real multi-user product needs a backend, secure password hashing
+              on the server, server-enforced permissions, database isolation,
+              rate limiting, and audit logs. Do not use this local demo to
+              protect real data.
+            </p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <div class="backdrop" id="backdrop">
+      <form id="taskform" class="modal">
+        <div class="modal-head">
+          <div>
+            <small class="eyebrow purple">A NEW STEP</small>
+            <h2>Add a task</h2>
+          </div>
+          <button type="button" id="close" class="close">×</button>
+        </div>
+        <label for="title">What would you like to get done?</label
+        ><input
+          id="title"
+          maxlength="120"
+          placeholder="e.g. Finish JavaScript practice"
+          required
+        />
+        <div class="form-row">
+          <div>
+            <label for="priority">Priority</label
+            ><select id="priority">
+              <option value="normal">Normal</option>
+              <option value="high">High priority</option>
+              <option value="low">Low priority</option>
+            </select>
+          </div>
+          <div>
+            <label for="due">Due date <small>(optional)</small></label
+            ><input type="date" id="due" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary" id="cancel">Cancel</button
+          ><button type="submit" class="primary">Create task →</button>
+        </div>
+      </form>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"
+      defer
+    ></script>
+    <script src="js/scene.js" defer></script>
+  </body>
+</html>
+   
